@@ -673,10 +673,23 @@ h1 {
 
 .footer-content {
   display: flex;
-  justify-content: flex-end;
-  padding-block: 1.5rem 2.25rem;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  padding-block: 1.75rem 3rem;
+  color: var(--quiet);
+  font-size: .88rem;
+}
+
+.footer-content a {
   color: var(--link);
-  font-size: .9rem;
+  text-underline-offset: .24em;
+  white-space: nowrap;
+}
+
+@media (max-width: 670px) {
+  .footer-content { font-size: .8rem; }
 }
 
 @media (max-width: 900px) {

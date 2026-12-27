@@ -7,7 +7,7 @@
   <meta name="description" content="{{ introduction|striptags }}">
   <title>{{ title }} · {{ department }}</title>
   <link rel="icon" type="image/png" href="course-home-icon.png">
-  <link rel="stylesheet" href="course-home.css?guide=7">
+  <link rel="stylesheet" href="course-home.css?guide=8">
 </head>
 <body id="top">
   <a class="skip-link" href="#modules">跳到课程模块</a>
@@ -108,6 +108,7 @@
 
   <footer class="site-footer">
     <div class="wrap footer-content">
+      <span>{{ title }}　·　{{ semester }}{% if not semester.endswith('学期') %}学期{% endif %}</span>
       <a href="#top">返回顶部 ↑</a>
     </div>
   </footer>
