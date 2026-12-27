@@ -71,7 +71,7 @@ jobs:
           BASE_URL: ${{ steps.pages.outputs.base_path }}
           PUBLIC_SITE_URL: ${{ steps.pages.outputs.base_url }}
         run: bash build.sh
-      - name: Preserve access to browser-local work and teacher publishing
+      - name: Keep teacher publishing on its original origin
         shell: python
         run: |
           from pathlib import Path
@@ -80,13 +80,6 @@ jobs:
           site = Path('_build/html')
           repo = os.environ['GITHUB_REPOSITORY'].split('/')[1]
           assert repo in ('middle101-26fall', 'python4data-26fall')
-          old = f'https://qiuzhenpython.github.io/{repo}/'
-          home = site / 'index.html'
-          html = home.read_text()
-          assert '</main>' in html
-          link = f'<p style="text-align:center;font-size:.9rem;margin:2em 0"><a href="{old}?original=1" target="_blank" rel="noopener">打开原站本机练习与教师发布入口</a></p>'
-          home.write_text(html.replace('</main>', link + '\n</main>', 1))
-
           # The teacher app checks both the repository ID and the opener origin.
           # Keep it on the original site, without transferring credentials or notebooks.
           ui = site / 'lite/teacher-ui.js'
