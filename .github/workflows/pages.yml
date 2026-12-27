@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '8,23,38,53 * * * *'
 
 permissions:
   contents: read
@@ -15,11 +17,37 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  sync:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      changed: ${{ steps.merge.outputs.changed }}
+    steps:
+      - name: Sync teacher publications from the original course repository
+        id: merge
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          upstream="QiuzhenPython/${GITHUB_REPOSITORY#*/}"
+          sha=$(gh api "repos/$upstream/commits/main" --jq .sha)
+          count=$(gh api "repos/$GITHUB_REPOSITORY/compare/main...$sha" --jq .ahead_by)
+          if [ "$count" -gt 0 ]; then
+            gh api -X POST "repos/$GITHUB_REPOSITORY/merges" -f base=main -f head="$sha" --silent
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
   build:
+    needs: sync
+    if: always() && !cancelled() && (github.event_name != 'schedule' || needs.sync.outputs.changed == 'true')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
+          persist-credentials: false
           # Colab can strip the same lecture's metadata on successive saves.
           fetch-depth: 0
       - uses: actions/setup-node@v4
@@ -43,12 +71,42 @@ jobs:
           BASE_URL: ${{ steps.pages.outputs.base_path }}
           PUBLIC_SITE_URL: ${{ steps.pages.outputs.base_url }}
         run: bash build.sh
+      - name: Preserve access to browser-local work and teacher publishing
+        shell: python
+        run: |
+          from pathlib import Path
+          import os
+
+          site = Path('_build/html')
+          repo = os.environ['GITHUB_REPOSITORY'].split('/')[1]
+          assert repo in ('middle101-26fall', 'python4data-26fall')
+          old = f'https://qiuzhenpython.github.io/{repo}/'
+          home = site / 'index.html'
+          html = home.read_text()
+          assert '</main>' in html
+          link = f'<p style="text-align:center;font-size:.9rem;margin:2em 0"><a href="{old}?original=1" target="_blank" rel="noopener">打开原站本机练习与教师发布入口</a></p>'
+          home.write_text(html.replace('</main>', link + '\n</main>', 1))
+
+          # The teacher app checks both the repository ID and the opener origin.
+          # Keep it on the original site, without transferring credentials or notebooks.
+          ui = site / 'lite/teacher-ui.js'
+          js = ui.read_text()
+          assert js.count('function login() {') == 1
+          ui.write_text(js.replace('function login() {', '''function login() {
+            if (location.hostname === 'qiuzhencourse.github.io') {
+              const url = new URL(location.href);
+              url.hostname = 'qiuzhenpython.github.io';
+              url.searchParams.set('original', 'teacher');
+              window.open(url.href, '_blank', 'noopener');
+              return;
+            }''', 1))
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _build/html
 
   deploy:
     needs: build
+    if: always() && !cancelled() && needs.build.result == 'success'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
