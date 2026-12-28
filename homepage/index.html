@@ -7,7 +7,7 @@
   <meta name="description" content="{{ copy.introduction }}" data-zh-content="{{ introduction|striptags }}">
   <title data-zh="{{ title }} · {{ department }}">{{ copy.title }} · {{ copy.department }}</title>
   <link rel="icon" type="image/png" href="course-home-icon.png">
-  <link rel="stylesheet" href="course-home.css?home=9">
+  <link rel="stylesheet" href="course-home.css?home=10">
   <script src="language.js?v=2" defer></script>
 </head>
 <body id="top">
@@ -37,8 +37,13 @@
           <span class="course-term" data-zh="{{ semester }}">{{ copy.semester }}</span>
         </div>
       </div>
-      <h1 data-zh="{{ title }}">{{ copy.title }}</h1>
-      <p class="course-intro" data-zh="{{ introduction|striptags }}">{{ copy.introduction }}</p>
+      <div class="course-overview">
+        <div>
+          <h1 data-zh="{{ title }}">{{ copy.title }}</h1>
+          <p class="course-intro" data-zh="{{ introduction|striptags }}">{{ copy.introduction }}</p>
+        </div>
+        {% include 'linear-fit.html' %}
+      </div>
       <nav class="module-nav" aria-label="Course modules" data-zh-aria="课程模块">
         {% for module in modules %}
         <a href="#{{ module.id }}">
