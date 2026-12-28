@@ -1,0 +1,28 @@
+{% macro t(en, zh) -%}
+<span data-zh="{{ zh }}">{{ en }}</span>
+{%- endmacro %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142942">
+  <title data-zh="{{ tool }} 运行说明 · {{ title }}">{{ tool }} guide · {{ copy.title }}</title>
+  <link rel="icon" type="image/png" href="../course-home-icon.png">
+  <link rel="stylesheet" href="../course-home.css?guide=10">
+  <script src="../language.js?v=2" defer></script>
+</head>
+<body>
+  <main class="wrap lite-guide student-guide">
+    <div class="guide-toolbar">
+      <a class="lite-guide-back" data-language-link href="../#module-0"><span aria-hidden="true">←</span> {{ t('Course home', '返回课程首页') }}</a>
+      {% include 'language-switch.html' %}
+    </div>
+    <div class="lite-guide-heading">
+      <h1 data-zh="{{ tool }} 运行说明">{{ tool }} guide</h1>
+      <a class="lite-guide-try" href="{{ example }}">{{ t('Open Lecture ' ~ number, '打开第 ' ~ number ~ ' 讲') }} <span aria-hidden="true">→</span></a>
+    </div>
+    {% block guide %}{% endblock %}
+  </main>
+</body>
+</html>

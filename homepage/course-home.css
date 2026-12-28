@@ -805,3 +805,31 @@ a[aria-busy=true] { cursor:progress; }
 @container (max-width: 57rem) {
   .intro-guide:has(a:nth-of-type(3)) { flex-basis:100%; padding:.75rem 0 0; border-left:none; border-top:2px solid #a18152; }
 }
+
+/* Student guides share the homepage language preference on a light background. */
+.guide-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+  margin-bottom: .65rem;
+}
+.guide-toolbar .lite-guide-back { margin: 0; }
+.guide-toolbar .language { color: var(--quiet); --pad: .65rem; --accent: var(--link); }
+.guide-toolbar .language button + button::before { border-color: #8a9aaf; }
+.guide-toolbar .language button[aria-pressed="false"]:hover { color: var(--ink); }
+.guide-toolbar .language button[aria-pressed="true"] { font-weight: 650; }
+html[lang="en"] .student-guide [data-copy="zh"],
+html[lang="zh-CN"] .student-guide [data-copy="en"] { display: none; }
+.student-guide .guide-compare { table-layout: fixed; }
+.student-guide .guide-compare th { overflow-wrap: normal; }
+.student-guide .guide-example { min-width: 0; }
+.student-guide .guide-nav { overflow-wrap: anywhere; }
+.student-guide .guide-example label { margin-block: .15rem; }
+.student-guide .guide-delete-steps p { overflow-wrap: anywhere; }
+@media (max-width: 540px) {
+  .student-guide .guide-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .student-guide .lite-guide-panel { padding-inline: .9rem; }
+}
+.guide-lectures { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; padding-top: .35rem; }

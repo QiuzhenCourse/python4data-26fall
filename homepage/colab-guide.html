@@ -1,82 +1,92 @@
-<!doctype html>
-<html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#142942">
-  <title>Colab 运行说明 · {{ title }}</title>
-  <link rel="icon" type="image/png" href="../course-home-icon.png">
-  <link rel="stylesheet" href="../course-home.css?guide=6">
-</head>
-<body>
-  {% set source = 'https://colab.research.google.com/github/QiuzhenCourse/python4data-26fall/blob/main/source/' %}
-  {% set lecture28 = source ~ 'lecture-28.ipynb' %}
-  <main class="wrap lite-guide">
-    <a class="lite-guide-back" href="../#module-0"><span aria-hidden="true">←</span> 返回课程首页</a>
-    <div class="lite-guide-heading">
-      <h1>Colab 运行说明</h1>
-      <a class="lite-guide-try" href="{{ lecture28 }}">打开 Lecture 28 <span aria-hidden="true">→</span></a>
-    </div>
-    <p class="lite-guide-intro">Google Colab 提供云端 Python 运行时，适用于深度学习框架实验。课程原稿和个人云端硬盘副本相互独立。</p>
-    <p class="lite-guide-storage"><strong>网络与账号要求</strong>请确保网络能稳定访问 Google 服务。运行代码还需登录 Google 账号并连接云端运行时。若无法连接，可在本地 Jupyter Notebook 的 Python 环境中安装所需库，运行相应示例。</p>
-    <nav class="guide-nav" aria-label="说明目录">
-      <a href="#compare">如何选择运行环境</a>
-      <a href="#run">连接与运行</a>
-      <a href="#save">保存与备份</a>
-      <a href="#notebook-updates">版本检测</a>
-      <a href="#slides">幻灯片放映</a>
+{% extends 'guide-base.html' %}
+{% set tool = 'Colab' %}
+{% set number = '28' %}
+{% set source = 'https://colab.research.google.com/github/QiuzhenCourse/python4data-26fall/blob/main/source/' %}
+{% set example = source ~ 'lecture-28.ipynb' %}
+{% block guide %}
+    <p class="lite-guide-intro">{{ t('Use Google Colab to run the deep learning examples in Lectures 28–31. You can save a personal copy in Google Drive and edit it independently of the course notebook.', '第 28–31 讲的深度学习示例可在 Google Colab 的云端 Python 运行时中运行。你可以在 Google 云端硬盘中另存个人副本，独立于课程原稿进行编辑。') }}</p>
+    <p class="lite-guide-storage"><strong>{{ t('Before you start', '网络与账号要求') }}</strong>{{ t('You need access to Google services. Sign in to a Google account to save a copy in Drive or run code on a hosted runtime. If you cannot connect, use a local Jupyter environment with the required Python libraries and data files.', '请确保网络能访问 Google 服务。要保存到云端硬盘或连接云端运行时执行代码，请先登录 Google 账号。若无法连接，可在本地 Jupyter 环境中安装所需的 Python 库，准备好数据文件后运行。') }}</p>
+    <nav class="guide-nav" aria-label="On this page" data-zh-aria="说明目录">
+      <a href="#compare">{{ t('Choose a platform', '选择运行环境') }}</a>
+      <a href="#run">{{ t('Connect and run', '连接与运行') }}</a>
+      <a href="#save">{{ t('Save and back up', '保存与备份') }}</a>
+      <a href="#notebook-updates">{{ t('Check for updates', '版本检测') }}</a>
+      <a href="#slides">{{ t('Present slides', '幻灯片放映') }}</a>
     </nav>
 
     <section class="lite-guide-panel" aria-labelledby="compare">
-      <h2 id="compare">如何选择运行环境</h2>
-      <p class="lite-guide-original">第 28、29 讲使用 TensorFlow、PyTorch、Keras 和 JAX 等深度学习框架。点击讲义标题可阅读内容，选择「Colab」可运行示例，选择「SlideShow」可查看幻灯片。</p>
+      <h2 id="compare">{{ t('When to use JupyterLite or Colab', '如何选择运行环境') }}</h2>
+      <p class="lite-guide-original">{{ t('On the course homepage, select a lecture title to read the notes. Choose JupyterLite or Colab to run examples, or Slideshow to present the lecture.', '在课程首页，点击讲义标题可阅读全文，选择「JupyterLite」或「Colab」可运行示例，选择「幻灯片放映」可放映讲义。') }}</p>
       <table class="guide-compare" aria-labelledby="compare">
         <thead>
-          <tr><th scope="col">JupyterLite · 在线运行</th><th scope="col">Colab · 云端运行</th></tr>
+          <tr><th scope="col"><a data-language-link href="../jupyterlite-guide/">JupyterLite</a> · {{ t('Browser', '浏览器运行') }}</th><th scope="col">Colab · {{ t('Cloud', '云端运行') }}</th></tr>
         </thead>
         <tbody>
-          <tr><td>无需登录，使用本机浏览器计算。</td><td>登录 Google 账号后，使用云端 CPU，也可选择 GPU 加速训练。</td></tr>
-          <tr><td>适合前面各讲的 Python、NumPy、pandas 和 scikit-learn 练习。</td><td>可运行第 28 讲的 TensorFlow、PyTorch、Keras 和 JAX 示例，以及第 29 讲的 Keras 分类与回归实验。</td></tr>
-          <tr><td>个人副本保存在当前浏览器中。</td><td>副本可存入 Google 云端硬盘，换设备后可继续编辑。</td></tr>
+          <tr><td>{{ t('Runs on your device without signing in.', '使用本机浏览器计算，无需登录。') }}</td><td>{{ t('Sign in to use a hosted CPU or request a GPU when available.', '登录后使用云端 CPU。资源可用时，也可申请 GPU。') }}</td></tr>
+          <tr><td>{{ t('Use it for Python, NumPy, pandas and scikit-learn exercises in earlier lectures.', '适合前面各讲的 Python、NumPy、pandas 和 scikit-learn 练习。') }}</td><td>{{ t('Use it for TensorFlow, PyTorch, Keras and JAX in Lecture 28, classification and regression in Lecture 29, image classification in Lecture 30 and text classification in Lecture 31.', '适合第 28 讲的 TensorFlow、PyTorch、Keras 和 JAX 示例，第 29 讲的分类与回归、第 30 讲的图像分类和第 31 讲的文本分类实验。') }}</td></tr>
+          <tr><td>{{ t('Your saved copy stays in this browser profile.', '副本保存在当前浏览器配置中。') }}</td><td>{{ t('Save a copy in Drive to edit it on another device.', '另存到 Google 云端硬盘后，可换设备继续编辑。') }}</td></tr>
         </tbody>
       </table>
-      <p class="lite-guide-note">免费 GPU 的供应和使用时长有限。小规模练习用 CPU 即可，切换到 GPU 未必更快。详见 <a href="https://research.google.com/colaboratory/faq.html">Colab 常见问题</a>。</p>
+      <p class="lite-guide-note">{{ t('Free GPU availability and session lengths vary. A CPU is often sufficient for small exercises. See the', '免费 GPU 的可用性和使用时长会变化。小规模练习通常用 CPU 即可。详见') }} <a href="https://research.google.com/colaboratory/faq.html">{{ t('Colab FAQ', 'Colab 常见问题') }}</a>{{ t('.', '。') }}</p>
     </section>
 
     <section class="lite-guide-panel" aria-labelledby="run">
-      <h2 id="run">连接与运行</h2>
+      <h2 id="run">{{ t('Connect and run code', '连接与运行') }}</h2>
       <ol>
-        <li><strong>打开讲义。</strong>在首页选择「Colab」，或直接打开 <a href="{{ lecture28 }}">Lecture 28</a>、<a href="{{ source }}lecture-29.ipynb">Lecture 29</a>。登录 Google 账号。</li>
-        <li><strong>先保存个人副本。</strong>选择 <strong lang="en">File → Save a copy in Drive</strong>，在新副本中做练习。你的修改不会影响课程原稿或其他同学。</li>
-        <li><strong>连接云端运行时。</strong>点击右上角的「连接」（Connect）。如需 GPU，可在 <span lang="en">Runtime → Change runtime type</span> 中查看可用的硬件加速器。切换运行时会重置变量。</li>
-        <li><strong>按顺序执行。</strong>从第一个代码单元开始，按 <kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>Enter</kbd> 运行并移至下一单元。例如，先运行 Lecture 28 第 2.4 节的两个数据单元，再运行第 5 节的 NumPy 练习。</li>
+        <li>
+          <strong>{{ t('Open a notebook.', '打开讲义。') }}</strong> {{ t('Sign in to Google and select Colab on the homepage, or choose a lecture below.', '登录 Google 账号，在首页选择「Colab」，或点击下面的讲次。') }}
+          <div class="guide-lectures">
+            {% for n in range(28, 32) %}
+            <a href="{{ source }}lecture-{{ n }}.ipynb">{{ t('Lecture ' ~ n, '第 ' ~ n ~ ' 讲') }}</a>
+            {% endfor %}
+          </div>
+        </li>
+        <li>
+          <span data-copy="en"><strong>Make your own copy.</strong> Select <strong>File → Save a copy in Drive</strong> or <strong>Copy to Drive</strong>. Work in that copy. Your edits will not change the course notebook or anyone else’s copy.</span>
+          <span data-copy="zh"><strong>先保存个人副本。</strong>选择「文件 → 在云端硬盘中保存副本」（File → Save a copy in Drive），或点击 Copy to Drive。在新副本中练习，修改不会影响课程原稿或其他同学的副本。</span>
+        </li>
+        <li>
+          <span data-copy="en"><strong>Connect to a runtime.</strong> Click <strong>Connect</strong> at the top right. For GPU options, open <strong>Runtime → Change runtime type</strong>. Save your work before switching. A new runtime starts without your variables or temporary files.</span>
+          <span data-copy="zh"><strong>连接云端运行时。</strong>点击右上角的「连接」（Connect）。如需 GPU，在 Runtime → Change runtime type 中查看可用的硬件加速器。切换前请保存工作，新运行时不会保留原有变量或临时文件。</span>
+        </li>
+        <li>
+          <span data-copy="en"><strong>Run cells in order.</strong> Select the first code cell and press <kbd>Shift</kbd> + <kbd>Enter</kbd> to run it and advance. For the NumPy exercises in Lecture 28, Appendix B, first run the data setup at the start of §2.4. The next code cell plots the training data.</span>
+          <span data-copy="zh"><strong>按顺序执行。</strong>选中第一个代码单元格，按 <kbd>Shift</kbd> + <kbd>Enter</kbd> 运行并移到下一格。做第 28 讲附录 B 的 NumPy 练习前，请先运行第 2.4 节开头准备数据的代码单元格。下一个代码单元格用于绘制训练数据。</span>
+        </li>
       </ol>
-      <p class="lite-guide-note">如果代码提示变量未定义，请检查前面的导入和数据单元是否已执行。讲义中已有的输出只展示上次运行的结果，当前运行时仍需重新创建变量。</p>
+      <p class="lite-guide-note">{{ t('Saved outputs show the results of an earlier run. If a variable is undefined, rerun the cells that import libraries, load data and define that variable in your current session.', '讲义中已有的输出只展示此前的运行结果。若提示变量未定义，请在当前会话中重新运行前面导入库、加载数据和定义变量的单元格。') }}</p>
     </section>
 
     <section class="lite-guide-panel" aria-labelledby="save">
-      <h2 id="save">保存与备份</h2>
+      <h2 id="save">{{ t('Save and back up your work', '保存与备份') }}</h2>
       <ol>
-        <li><strong>继续上次的练习。</strong>从 Google 云端硬盘打开自己的副本。运行时断开并被回收后，变量、临时上传的文件和额外安装的包会丢失。请提前将训练好的模型和所需数据另存到云端硬盘或本机。</li>
-        <li><strong>下载本地备份。</strong>选择 <span lang="en">File → Download → Download .ipynb</span>。如需保留图表和训练结果，请确认保存设置中没有勾选省略代码单元输出。</li>
+        <li><strong>{{ t('Resume from Drive.', '继续上次的练习。') }}</strong> {{ t('Open your own notebook in Google Drive. When a hosted runtime is deleted, its variables, temporary files and extra packages disappear. Save trained models and important data separately to Drive or your device before the session ends.', '从 Google 云端硬盘打开个人副本。云端运行时被回收后，变量、临时文件和额外安装的包会丢失。请在会话结束前把训练好的模型和重要数据另存到云端硬盘或本机。') }}</li>
+        <li>
+          <span data-copy="en"><strong>Download a local backup.</strong> Choose <strong>File → Download → Download .ipynb</strong>. To keep charts and other cell outputs, check that the option to omit outputs when saving is off in <strong>Edit → Notebook settings</strong>. Save the notebook and verify the downloaded copy.</span>
+          <span data-copy="zh"><strong>下载本地备份。</strong>选择 File → Download → Download .ipynb。如需保留图表等单元格输出，请先在 Edit → Notebook settings 中确认没有勾选保存时省略输出，再保存讲义并检查下载的副本。</span>
+        </li>
       </ol>
     </section>
 
     <section class="lite-guide-panel" id="notebook-updates" aria-labelledby="updates">
-      <h2 id="updates">课程入口的版本检测</h2>
-      <p>在同一浏览器中点击课程网站的 Colab 链接时，系统将当前已发布原稿与上次通过课程入口打开的版本比较。首次打开只记录版本。原稿更新后，系统会在跳转前提示选择。</p>
+      <h2 id="updates">{{ t('How the course site checks for updates', '课程入口的版本检测') }}</h2>
+      <p>{{ t('When you click a course Colab link normally, the site compares the published source version with the last one opened through the site in this browser. The first visit records the version if browser storage is available. A later change can trigger a prompt before Colab opens.', '在同一浏览器中直接点击课程网站的 Colab 链接时，网站会比较当前发布的原稿版本与上次从本站打开的版本。浏览器允许存储时，首次打开会记录版本。原稿更新后，跳转前可能出现提示。') }}</p>
       <ol>
-        <li><strong>在 Colab 打开新版</strong>　从课程仓库载入新原稿。另存一份到 Drive 后，可对照迁移原有代码和批注。</li>
-        <li><strong>继续使用个人副本</strong>　前往 Google Drive 按讲义名查找原文件。若已改名，请按自定义文件名搜索。按 <kbd>Esc</kbd> 可取消跳转。</li>
+        <li><strong>{{ t('Open the new version in Colab', '在 Colab 打开新版') }}</strong> — {{ t('The dark button opens the current notebook from the course repository. Save a new copy in Drive, then transfer your changes manually.', '深色按钮从课程仓库载入最新讲义。请在云端硬盘中另存一份，再对照迁移自己的修改。') }}</li>
+        <li><strong>{{ t('Keep using your copy', '继续使用个人副本') }}</strong> — {{ t('The light button searches Drive for the original lecture name. If you renamed your copy, search for the new name. Press Esc while the prompt is open to cancel.', '浅色按钮会前往云端硬盘，按原讲义名搜索。若已改名，请按新文件名查找。在提示窗口按 Esc 可取消跳转。') }}</li>
       </ol>
-      <p class="lite-guide-note">课程网站仅记录版本号，不读取个人 Drive。直接打开 Drive 副本、Colab 书签或已打开的标签页时，不会触发课程网站的版本提示。检查更新请回到<a href="../#modules">课程首页</a>直接点击「Colab」。</p>
+      <p class="lite-guide-note">{{ t('This check never reads your Drive. Opening a saved copy, bookmark or existing Colab tab bypasses it. To check again, click Colab directly on the', '版本检测不会读取你的云端硬盘。打开 Drive 副本、Colab 书签或已有标签页不会触发提示。需要检查更新时，请返回') }} <a data-language-link href="../#modules">{{ t('course homepage', '课程首页') }}</a>{{ t('.', '直接点击「Colab」。') }}</p>
     </section>
 
     <section class="lite-guide-panel" aria-labelledby="slides">
-      <h2 id="slides">幻灯片放映</h2>
-      <p class="lite-guide-original">课程首页的「SlideShow」使用 JupyterLite 和 RISE Lite，按讲义预设的分页逐步显示内容。打开<a href="../lite/lab/index.html?path=lecture-28.ipynb&amp;presentation=1">第 28 讲放映页</a>后，用左右方向键翻页，按 <kbd>Esc</kbd> 返回讲义。放映中可以运行 NumPy 练习，深度学习示例请在 Colab 或本地运行。</p>
-      <p class="lite-guide-original">要边放映边运行深度学习代码，可在 Colab 中选择 <strong lang="en">View → Start slideshow from beginning</strong>，或直接<a href="{{ lecture28 }}#slideshowMode=true">用 Colab 放映第 28 讲</a>。Colab 通常将每个单元单独显示为一页，分页和逐步显示效果可能与课程首页的「SlideShow」不同。</p>
+      <h2 id="slides">{{ t('Present slides', '幻灯片放映') }}</h2>
+      <p class="lite-guide-original">
+        <span data-copy="en"><strong>Course slideshow.</strong> The homepage uses JupyterLite and RISE Lite with the lecture’s slide breaks. Open the <a href="../lite/lab/index.html?path=lecture-28.ipynb&amp;presentation=1">Lecture 28 slideshow</a>, use the arrow keys to navigate and press <kbd>Esc</kbd> to exit. Lecture 28 allows the data and plotting cells in §2.4 and the three NumPy exercises in Appendix B. Slides for Lectures 29–31 display saved results only.</span>
+        <span data-copy="zh"><strong>课程网站放映。</strong>首页的「幻灯片放映」使用 JupyterLite 和 RISE Lite，按讲义预设的分页展示内容。打开<a href="../lite/lab/index.html?path=lecture-28.ipynb&amp;presentation=1">第 28 讲放映页</a>，用方向键翻页，按 <kbd>Esc</kbd> 退出。第 28 讲可运行第 2.4 节的数据准备和绘图单元格，以及附录 B 的三个 NumPy 练习。第 29–31 讲的放映页仅展示已有结果。</span>
+      </p>
+      <p class="lite-guide-original">
+        <span data-copy="en"><strong>Colab slideshow.</strong> To run deep learning code while presenting, sign in, connect a runtime and choose <strong>View → Start slideshow from beginning</strong>. You can also <a href="{{ example }}#slideshowMode=true">present Lecture 28 in Colab</a>. Colab’s slide breaks and step-by-step reveals may differ from the course slideshow.</span>
+        <span data-copy="zh"><strong>Colab 放映。</strong>要边放映边运行深度学习代码，请先登录并连接运行时，再选择 View → Start slideshow from beginning。也可以直接<a href="{{ example }}#slideshowMode=true">用 Colab 放映第 28 讲</a>。Colab 的分页和逐步显示效果可能与课程网站不同。</span>
+      </p>
     </section>
-  </main>
-</body>
-</html>
+{% endblock %}

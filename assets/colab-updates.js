@@ -27,11 +27,22 @@ function next(file,url,sha){
   const dlg=document.createElement('dialog');
   dlg.id='p4d-update';
   dlg.setAttribute('aria-labelledby','p4d-title');
-  dlg.innerHTML='<div class="p4d-label">Google Colab · 讲义更新</div><h2 id="p4d-title"></h2>'+
-    '<p>课程原稿已更新。打开新版不会修改云端硬盘中的个人副本。需要保留新版时，请在 Colab 中另存一份。</p>'+
-    '<div class="p4d-copy">本次检查仅比较两次从课程网站打开的版本，未读取你的云端硬盘。</div>'+
-    '<div class="p4d-actions"><button class="keep" autofocus>继续使用个人副本</button><button class="update">在 Colab 打开新版</button></div>';
-  dlg.querySelector('h2').textContent=file.replace('.ipynb','').replace('lecture-','Lecture ').replace('-part-',' · Part ')+' 有新版本';
+  const english=document.documentElement.lang==='en' && !!document.querySelector('.language [data-lang]');
+  const lecture=file.replace('.ipynb','').replace('lecture-','Lecture ').replace('-part-',' · Part ');
+  dlg.lang=english?'en':'zh-CN';
+  dlg.innerHTML='<div class="p4d-label"></div><h2 id="p4d-title"></h2><p></p>'+
+    '<div class="p4d-copy"></div><div class="p4d-actions">'+
+    '<button class="keep" autofocus></button><button class="update"></button></div>';
+  dlg.querySelector('.p4d-label').textContent=english?'Google Colab · Notebook update':'Google Colab · 讲义更新';
+  dlg.querySelector('h2').textContent=lecture+(english?' has a new version':' 有新版本');
+  dlg.querySelector('p').textContent=english?
+    'Opening the new notebook leaves your Drive copy unchanged. Save a separate copy in Colab to keep the new version.':
+    '课程原稿已更新。打开新版不会修改云端硬盘中的个人副本。需要保留新版时，请在 Colab 中另存一份。';
+  dlg.querySelector('.p4d-copy').textContent=english?
+    'This check compares course versions recorded in this browser. It does not read your Google Drive.':
+    '本次检查仅比较两次从课程网站打开的版本，未读取你的云端硬盘。';
+  dlg.querySelector('.keep').textContent=english?'Keep using your copy':'继续使用个人副本';
+  dlg.querySelector('.update').textContent=english?'Open the new version in Colab':'在 Colab 打开新版';
   dlg.querySelector('.keep').onclick=()=>{
     dlg.close();
     location.assign('https://drive.google.com/drive/search?q='+encodeURIComponent(file.replace('.ipynb','')));

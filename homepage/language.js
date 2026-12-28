@@ -1,9 +1,9 @@
-// The homepage has one set of links. Only its visible labels and descriptions change.
+// Share the selected language across the homepage and student guides.
 (() => {
   const key = 'python4data-26fall.language';
   const buttons = document.querySelectorAll('.language [data-lang]');
   const labels = [];
-  for (const [selector, attr] of [['data-zh', null], ['data-zh-aria', 'aria-label'], ['data-zh-content', 'content']]) {
+  for (const [selector, attr] of [['data-zh', null], ['data-zh-aria', 'aria-label'], ['data-zh-content', 'content'], ['data-zh-alt', 'alt']]) {
     for (const element of document.querySelectorAll('[' + selector + ']')) {
       const en = attr ? element.getAttribute(attr) : element.textContent;
       const zh = element.getAttribute(selector);
@@ -16,6 +16,12 @@
     for (const label of labels) {
       if (label.attr) label.element.setAttribute(label.attr, label[language]);
       else label.element.textContent = label[language];
+    }
+    // Explicit links also work if browser storage is unavailable or a tab is shared.
+    for (const link of document.querySelectorAll('a[data-language-link]')) {
+      const url = new URL(link.href);
+      url.searchParams.set('lang', language);
+      link.href = url.href;
     }
     for (const button of buttons) {
       button.setAttribute('aria-pressed', button.dataset.lang === language);

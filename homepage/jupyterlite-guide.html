@@ -1,137 +1,152 @@
-<!doctype html>
-<html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#142942">
-  <title>JupyterLite 运行说明 · {{ title }}</title>
-  <link rel="icon" type="image/png" href="../course-home-icon.png">
-  <link rel="stylesheet" href="../course-home.css?guide=4">
-</head>
-<body>
-  <main class="wrap lite-guide">
-    <a class="lite-guide-back" href="../#module-0"><span aria-hidden="true">←</span> 返回课程首页</a>
-    <div class="lite-guide-heading">
-      <h1>JupyterLite 运行说明</h1>
-      <a class="lite-guide-try" href="../lite/lab/index.html?path=lecture-02.ipynb">打开 Lecture 02 <span aria-hidden="true">→</span></a>
-    </div>
-    <p class="lite-guide-intro">JupyterLite 在浏览器中运行 Python，无需登录。个人副本保存在当前设备的浏览器中，不会同步到其他设备。</p>
-    <nav class="guide-nav" aria-label="说明目录">
-      <a href="#run">运行与保存</a>
-      <a href="#notebook-updates">自动检测更新</a>
-      <a href="#find-exercise">查找历史版本</a>
-      <a href="#backup-exercise">导出备份</a>
-      <a href="#delete-old-notebook">删除旧副本</a>
+{% extends 'guide-base.html' %}
+{% set tool = 'JupyterLite' %}
+{% set number = '02' %}
+{% set example = '../lite/lab/index.html?path=lecture-02.ipynb' %}
+{% block guide %}
+    <p class="lite-guide-intro">{{ t('Run Python in your browser without signing in. Your work stays in this browser profile on this device. It does not sync to other browsers or devices.', 'JupyterLite 在浏览器中运行 Python，无需登录。个人副本保存在这台设备当前使用的浏览器配置中，不会同步到其他浏览器或设备。') }}</p>
+    <nav class="guide-nav" aria-label="On this page" data-zh-aria="说明目录">
+      <a href="#run">{{ t('Run and save', '运行与保存') }}</a>
+      <a href="#notebook-updates">{{ t('Check for updates', '检测讲义更新') }}</a>
+      <a href="#find-exercise">{{ t('Find older copies', '查找历史版本') }}</a>
+      <a href="#backup-exercise">{{ t('Back up your work', '导出备份') }}</a>
+      <a href="#delete-old-notebook">{{ t('Delete old copies', '删除旧副本') }}</a>
     </nav>
 
     <section class="lite-guide-panel" aria-labelledby="run">
-      <h2 id="run">运行与保存</h2>
+      <h2 id="run">{{ t('Run and save a notebook', '运行与保存') }}</h2>
       <ol>
-        <li>在<a href="../#modules">课程首页</a>选择「JupyterLite」，或在阅读页选择「在线运行」。如需选择内核，使用 <strong>Python (Pyodide)</strong>。待内核状态为 <strong>Idle</strong>，按 <kbd>Shift</kbd> + <kbd>Enter</kbd> 运行当前单元格。</li>
-        <li>按 <kbd>⌘</kbd> + <kbd>S</kbd>（macOS）或 <kbd>Ctrl</kbd> + <kbd>S</kbd>（Windows、Linux），也可点击工具栏保存图标。保存和自动保存只更新当前浏览器中的个人副本。</li>
-        <li>「SlideShow」与在线运行共用同一份课程 Notebook。使用方向键翻页，按 <kbd>Esc</kbd> 退出放映。深度学习框架示例请使用 <a href="../colab-guide/">Colab</a> 或配置好依赖的本地 Python 环境。</li>
+        <li>
+          <span data-copy="en">Choose <strong>JupyterLite</strong> on the <a data-language-link href="../#modules">course homepage</a> or use the run link at the top of a lecture. If asked to choose a kernel, select <strong>Python (Pyodide)</strong>. Wait for <strong>Idle</strong>, select a code cell and press <kbd>Shift</kbd> + <kbd>Enter</kbd> to run it and move to the next cell.</span>
+          <span data-copy="zh">在<a data-language-link href="../#modules">课程首页</a>选择「JupyterLite」，或在讲义阅读页顶部选择「在线运行」。如需选择内核，请选 <strong>Python (Pyodide)</strong>。等内核显示 <strong>Idle</strong>（空闲），选中代码单元格，按 <kbd>Shift</kbd> + <kbd>Enter</kbd> 运行并移到下一格。</span>
+        </li>
+        <li>
+          <span data-copy="en">Click the save icon or press <kbd>⌘</kbd> + <kbd>S</kbd> on macOS or <kbd>Ctrl</kbd> + <kbd>S</kbd> on Windows or Linux. In student mode, saving and autosaving update only your browser copy.</span>
+          <span data-copy="zh">点击工具栏的保存图标，或按 <kbd>⌘</kbd> + <kbd>S</kbd>（macOS）、<kbd>Ctrl</kbd> + <kbd>S</kbd>（Windows、Linux）。学生模式下，手动保存和自动保存只更新浏览器里的个人副本。</span>
+        </li>
+        <li>
+          <span data-copy="en">For lectures with a JupyterLite link, <strong>Slideshow</strong> uses the same notebook version. Navigate with the arrow keys and press <kbd>Esc</kbd> to exit. For the full deep learning examples in Lectures 28–31, use <a data-language-link href="../colab-guide/">Colab</a> or a local Python environment with the required libraries.</span>
+          <span data-copy="zh">有 JupyterLite 入口的讲义，在线运行与「幻灯片放映」共用同一版本的 Notebook。用方向键翻页，按 <kbd>Esc</kbd> 退出。第 28–31 讲的完整深度学习示例请在 <a data-language-link href="../colab-guide/">Colab</a> 或已安装所需库的本地 Python 环境中运行。</span>
+        </li>
       </ol>
-      <p class="lite-guide-note">重启内核会清除内存中的变量。请按依赖顺序重新运行代码。更换设备、浏览器或清除站点数据前，请先<a href="#backup-exercise">导出备份</a>。</p>
+      <p class="lite-guide-note">{{ t('Restarting the kernel clears variables. Rerun the setup cells in order. Before switching devices or browsers, clearing site data or closing a private browsing session,', '重启内核会清除变量，请按顺序重新运行准备数据和导入库的单元格。更换设备或浏览器、清除站点数据或关闭隐私浏览窗口前，请先') }} <a href="#backup-exercise">{{ t('download a backup', '下载备份') }}</a>{{ t('.', '。') }}</p>
     </section>
+
     <section class="lite-guide-panel" id="notebook-updates" aria-labelledby="lite-guide-use">
-      <h2 id="lite-guide-use">自动检测讲义更新</h2>
-      <p class="lite-guide-original">联网从课程链接打开讲义或放映页时，系统会核对该讲的发布版本。若当前浏览器保留着旧版，窗口会列出对应的本地文件名。首次使用或版本一致时直接打开。</p>
+      <h2 id="lite-guide-use">{{ t('How notebook updates work', '自动检测讲义更新') }}</h2>
+      <p class="lite-guide-original">{{ t('When you open a notebook or slideshow online from the course site, JupyterLite checks the published version. If it finds an older local copy, a prompt may show its filename. On your first visit or when versions match, the notebook opens directly.', '联网从课程网站打开讲义或放映页时，JupyterLite 会检查发布版本。若发现旧的本地副本，可能会弹窗列出文件名。首次使用或版本一致时直接打开。') }}</p>
       <ol>
-        <li><strong>打开最新版</strong>　使用新版本的文件名。旧版及其批注、代码和输出仍在原目录中，修改需自行迁移。</li>
-        <li><strong>继续使用本地副本</strong>　打开提示中列出的原文件。下次从课程入口重新打开时，若仍有版本差异，可再次选择。</li>
+        <li><strong>{{ t('Open the latest version', '打开最新版') }}</strong> — {{ t('The dark button opens a file with a new version suffix. Your older copy, including your notes, code and outputs, stays in its folder. Copy any changes you want to keep into the new file.', '深色按钮打开带有新版标识的文件。旧副本及其批注、代码和输出仍在原目录，需自行迁移修改。') }}</li>
+        <li><strong>{{ t('Keep using the local copy', '继续使用本地副本') }}</strong> — {{ t('The light button opens the file named in the prompt. You may be asked again the next time you open the lecture from the course site.', '浅色按钮打开提示中列出的本地文件。下次从课程入口打开该讲义时，如果版本仍有差异，可能再次提示。') }}</li>
       </ol>
-      <p class="lite-guide-storage"><strong>版本检测按讲义独立进行</strong>编辑个人副本、运行代码或更新其他讲义不会改变本讲的发布版本。已经打开的标签页不会自动替换内容。需要检查更新时，先保存，再从课程首页重新打开。</p>
+      <p class="lite-guide-storage"><strong>{{ t('Each lecture is checked separately', '每份讲义单独检测') }}</strong>{{ t('Editing or running your copy does not change the published version. An update to another lecture does not affect this one. Open tabs keep their contents. Save your work and reopen the lecture from the homepage to check for updates.', '编辑或运行个人副本不会改变发布版。其他讲义的更新不影响本讲，已经打开的标签页也不会自动替换内容。如需检查更新，先保存，再从课程首页重新打开。') }}</p>
 
       <fieldset class="guide-example">
-        <legend>示例 · Lecture 25 更新后的文件列表</legend>
-        <p class="lite-guide-original">选择更新前的保存状态，查看更新后的文件列表。</p>
+        <legend>{{ t('Example · Lecture 25 after an update', '示例 · 第 25 讲更新后的文件列表') }}</legend>
+        <p class="lite-guide-original">{{ t('Choose a scenario to see which files appear after an update. The version suffixes shown here are examples.', '选择更新前的保存状态，查看更新后的文件列表。截图中的版本标识仅为示例。') }}</p>
         <input type="radio" name="saved" id="guide-saved" checked>
-        <label for="guide-saved">已保存旧版</label>
+        <label for="guide-saved">{{ t('Older copy saved', '已保存旧版') }}</label>
         <input type="radio" name="saved" id="guide-unsaved">
-        <label for="guide-unsaved">未保存旧版</label>
+        <label for="guide-unsaved">{{ t('No older copy saved', '未保存旧版') }}</label>
         <figure class="guide-saved">
-          <img src="images/with-old.png" width="796" height="392" alt="筛选 Lecture 25 后，上面是保存过的旧版 v93ff793b0ec0，下面选中的是新版 v7715ddc2ba67。">
+          <img src="images/with-old.png" width="796" height="392" alt="Lecture 25 with the older copy v93ff793b0ec0 above the selected newer version v7715ddc2ba67." data-zh-alt="筛选第 25 讲后，上方是旧副本 v93ff793b0ec0，下方选中的是新版 v7715ddc2ba67。">
           <figcaption>
-            <strong>新版与旧副本并存</strong>
-            <p><code>v93ff…</code> 是此前保存的个人副本，<code>v7715…</code> 是本次发布的版本。可同时打开两份文件，对照迁移代码和批注。</p>
+            <strong>{{ t('Both versions appear', '新版与旧副本并存') }}</strong>
+            <p><span data-copy="en">Here <code>v93ff…</code> is the older copy and <code>v7715…</code> is the new release. Open both files to compare them and transfer your code and notes.</span><span data-copy="zh">图中 <code>v93ff…</code> 是此前保存的个人副本，<code>v7715…</code> 是新版。可同时打开两份文件，对照迁移代码和批注。</span></p>
           </figcaption>
         </figure>
         <figure class="guide-unsaved">
-          <img src="images/only-new.png" width="796" height="344" alt="同样筛选 Lecture 25，文件列表中只有新版 v7715ddc2ba67。">
+          <img src="images/only-new.png" width="796" height="344" alt="The filtered list shows only Lecture 25 version v7715ddc2ba67." data-zh-alt="筛选结果中只有第 25 讲的新版 v7715ddc2ba67。">
           <figcaption>
-            <strong>仅显示最新发布版</strong>
-            <p>此前未打开过该讲义，或仅浏览且未产生本地副本时，列表中仅显示 <code>v7715…</code>。</p>
+            <strong>{{ t('Only the new version appears', '仅显示最新发布版') }}</strong>
+            <p>{{ t('If you never opened the lecture or no local copy was saved, the list shows only the new version', '如果此前没有打开过该讲义，或浏览后未留下本地副本，列表中只显示新版') }} <code>v7715…</code>{{ t('.', '。') }}</p>
           </figcaption>
         </figure>
       </fieldset>
-      <p class="lite-guide-note">即使代码未修改，运行单元产生的输出也可能触发自动保存。多次更新后，浏览器中可能保留多个历史版本。</p>
+      <p class="lite-guide-note">{{ t('New output can trigger autosave even if you did not edit the code. After several updates, you may have more than one older copy.', '即使没有修改代码，运行产生的输出也可能触发自动保存。多次更新后，浏览器中可能保留多个历史版本。') }}</p>
     </section>
 
     <section class="lite-guide-panel" aria-labelledby="find-exercise">
-      <h2 id="find-exercise">查找历史版本</h2>
+      <h2 id="find-exercise">{{ t('Find older copies', '查找历史版本') }}</h2>
       <ol>
-        <li><strong>确认当前版本。</strong>从课程入口打开讲义，若有更新提示，选择「打开最新版」，再查看标签中的文件名。<code>-v</code> 后的字符由文件内容生成，仅用于区分版本，不能据此判断时间先后。</li>
-        <li><strong>按讲次筛选。</strong>在原设备和浏览器中，点击左侧文件栏的筛选图标，输入 <code>lecture-25</code>。如有同名目录，请先进入该目录。拖宽侧栏可查看完整文件名。</li>
-        <li><strong>核对个人修改。</strong>双击其他版本，检查代码、输出和批注。启用版本号前保存的副本可能仍使用原文件名，如 <code>lecture-25.ipynb</code>。</li>
+        <li>
+          <span data-copy="en"><strong>Identify the current version.</strong> Open the lecture from the homepage, choose the latest version if prompted and check the filename in the tab or file browser. The characters after <code>-v</code> come from the file contents. They do not indicate a date or sequence.</span>
+          <span data-copy="zh"><strong>确认当前版本。</strong>从首页打开讲义，若有提示就选择「打开最新版」，再查看标签页或文件栏中的文件名。<code>-v</code> 后的字符由文件内容生成，不能据此判断时间先后。</span>
+        </li>
+        <li>
+          <span data-copy="en"><strong>Filter by lecture.</strong> Use the same device, browser profile and course site as before. Open the lecture folder if there is one. In the left file browser, click the filter icon and enter <code>lecture-25</code>. Widen the sidebar to see full filenames.</span>
+          <span data-copy="zh"><strong>按讲次筛选。</strong>使用之前的设备、浏览器配置和课程站点。如有对应讲义目录，请先进入该目录。在左侧文件栏点击筛选图标，输入 <code>lecture-25</code>。拖宽侧栏可查看完整文件名。</span>
+        </li>
+        <li>
+          <span data-copy="en"><strong>Check your edits.</strong> Double-click each copy to compare code, outputs and notes. Older files may have no version suffix, for example <code>lecture-25.ipynb</code>.</span>
+          <span data-copy="zh"><strong>核对个人修改。</strong>双击其他版本，检查代码、输出和批注。启用版本标识前保存的副本可能仍使用原文件名，如 <code>lecture-25.ipynb</code>。</span>
+        </li>
       </ol>
-      <p class="lite-guide-note">如需核对未修改的发布版，可在未保存过该讲义的其他浏览器中打开课程链接。文件列表中的蓝色高亮仅表示当前选中项。</p>
+      <p class="lite-guide-note">{{ t('To see an unedited release, open the course link in a browser profile where you have never saved that notebook. Blue highlighting marks the selected file, regardless of its version.', '要核对未修改的发布版，可在从未保存过该讲义的浏览器配置中打开课程链接。文件列表中的蓝色高亮只表示当前选中项。') }}</p>
     </section>
 
     <section class="lite-guide-panel guide-backup" aria-labelledby="backup-exercise">
       <div>
-        <h2 id="backup-exercise">导出本地备份</h2>
-        <p class="lite-guide-original">保存当前修改后，在左侧文件列表中右键点击目标文件，选择 <strong lang="en">Download</strong>，将 <code>.ipynb</code> 文件下载到本机。</p>
-        <p class="lite-guide-original">更换设备或清除站点数据前，请确认已下载所需版本。清除站点数据会移除浏览器中的个人副本。</p>
+        <h2 id="backup-exercise">{{ t('Download a backup', '导出本地备份') }}</h2>
+        <p class="lite-guide-original">
+          <span data-copy="en">Save your changes. In the left file browser, right-click the notebook and choose <strong>Download</strong>. Check that the <code>.ipynb</code> file is on your device.</span>
+          <span data-copy="zh">保存修改后，在左侧文件栏右键点击目标讲义，选择 <strong>Download</strong>（下载），确认 <code>.ipynb</code> 文件已保存到本机。</span>
+        </p>
+        <p class="lite-guide-original">{{ t('Download any separate data files or Python modules you need as well. Clearing site data removes your browser copies.', '如需配套数据或 Python 模块，请另行下载。清除站点数据会移除浏览器中的个人副本。') }}</p>
       </div>
       <figure class="lite-guide-figure">
-        <img src="images/download.png" width="642" height="152" alt="右键菜单中，Download 位于 Paste 和 Duplicate 之间。">
-        <figcaption>右键菜单中的 Download 选项</figcaption>
+        <img src="images/download.png" width="642" height="152" alt="Download appears between Paste and Duplicate in the file menu." data-zh-alt="右键菜单中，Download 位于 Paste 和 Duplicate 之间。">
+        <figcaption>{{ t('Download in the right-click menu', '右键菜单中的 Download 选项') }}</figcaption>
       </figure>
     </section>
 
     <section class="lite-guide-panel" id="delete-old-notebook" aria-labelledby="delete-old-title">
-      <h2 id="delete-old-title">清理旧版副本（可选）</h2>
-      <p class="lite-guide-original">以下以 Lecture 25 为例，保留 <code>v7715…</code>，删除 <code>v93ff…</code>。版本号以实际文件为准。点击截图可查看大图。</p>
-      <p class="lite-guide-note"><strong>删除操作不可撤销。</strong>请先<a href="#backup-exercise">导出备份</a>。清理单个文件时，请勿使用 <span lang="en">Clear Browser Data</span>，以免移除其他练习。</p>
+      <h2 id="delete-old-title">{{ t('Delete an older copy (optional)', '清理旧版副本（可选）') }}</h2>
+      <p class="lite-guide-original">
+        <span data-copy="en">In this Lecture 25 example, we keep <code>v7715…</code> and delete <code>v93ff…</code>. Check your own filenames first. Select a screenshot to enlarge it.</span>
+        <span data-copy="zh">以第 25 讲为例，保留 <code>v7715…</code>，删除 <code>v93ff…</code>。请以自己的实际文件名为准。点击截图可查看大图。</span>
+      </p>
+      <p class="lite-guide-note">
+        <span data-copy="en"><strong>Deletion is permanent.</strong> <a href="#backup-exercise">Download a backup</a> first. Avoid <strong>Clear Browser Data</strong> when deleting one file. It can erase other work too.</span>
+        <span data-copy="zh"><strong>删除操作不可撤销。</strong>请先<a href="#backup-exercise">导出备份</a>。清理单个文件时，请勿使用 <strong>Clear Browser Data</strong>，以免移除其他练习。</span>
+      </p>
       <ol class="guide-delete-steps">
         <li>
           <div>
-            <strong>选定旧副本</strong>
-            <p>从课程页打开讲义，根据文件名确认当前版本。在左侧列表中选中要删除的旧副本。修改时间反映最近一次保存，不能用于判断发布顺序。</p>
+            <strong>{{ t('Select the older copy', '选定旧副本') }}</strong>
+            <p>{{ t('Check the current filename using the course link, then select the older copy in the file browser. Last Modified reflects the last save, so it cannot tell you which release came first.', '从课程入口确认当前版本的文件名，再在左侧文件栏选中旧副本。修改时间反映最近一次保存，不能用于判断发布顺序。') }}</p>
           </div>
-          <a href="images/select-old.png" target="_blank" rel="noopener" aria-label="查看选中旧版大图（新标签页）">
-            <img src="images/select-old.png" width="796" height="392" alt="左侧列表中选中了旧版 lecture-25-v93ff793b0ec0.ipynb，下方的新版 v7715ddc2ba67 没有选中。">
+          <a href="images/select-old.png" target="_blank" rel="noopener" aria-label="Enlarge file selection in a new tab" data-zh-aria="查看选中旧版大图（新标签页）">
+            <img src="images/select-old.png" width="796" height="392" alt="The older file lecture-25-v93ff793b0ec0.ipynb is selected. The newer version v7715ddc2ba67 is below it." data-zh-alt="选中了旧版 lecture-25-v93ff793b0ec0.ipynb，下方的新版 v7715ddc2ba67 没有选中。">
           </a>
         </li>
         <li>
           <div>
-            <strong>执行删除操作</strong>
-            <p>确认仅选中目标 <code>.ipynb</code> 文件，右键选择 <strong lang="en">Delete</strong>。保留配套目录及数据文件。</p>
+            <strong>{{ t('Choose Delete', '执行删除操作') }}</strong>
+            <p>{{ t('Select only the notebook you intend to remove. Right-click it and choose Delete. Keep the accompanying folders and data files.', '确认只选中了要删除的讲义，右键选择 Delete（删除）。保留配套目录及数据文件。') }}</p>
           </div>
-          <a href="images/delete-menu.png" target="_blank" rel="noopener" aria-label="查看右键菜单大图（新标签页）">
-            <img src="images/delete-menu.png" width="642" height="148" alt="右键菜单中的 Delete 位于 Rename 和 Cut 之间。">
+          <a href="images/delete-menu.png" target="_blank" rel="noopener" aria-label="Enlarge the file menu in a new tab" data-zh-aria="查看右键菜单大图（新标签页）">
+            <img src="images/delete-menu.png" width="642" height="148" alt="Delete appears between Rename and Cut." data-zh-alt="右键菜单中的 Delete 位于 Rename 和 Cut 之间。">
           </a>
         </li>
         <li>
           <div>
-            <strong>核对确认窗口</strong>
-            <p>核对完整文件名后，选择 <strong lang="en">Delete</strong> 确认永久删除。如文件名不符或尚未备份，选择 <strong lang="en">Cancel</strong> 取消。</p>
+            <strong>{{ t('Check the confirmation dialog', '核对确认窗口') }}</strong>
+            <p>{{ t('Read the full filename before confirming with Delete. Choose Cancel if the name is wrong or you still need a backup.', '核对完整文件名后，选择 Delete 确认永久删除。如文件名不符或尚未备份，选择 Cancel 取消。') }}</p>
           </div>
-          <a href="images/delete-confirm.png" target="_blank" rel="noopener" aria-label="查看确认删除大图（新标签页）">
-            <img src="images/delete-confirm.png" width="1000" height="316" alt="确认窗口显示要永久删除的文件 lecture-25-v93ff793b0ec0.ipynb，右下角有 Cancel 和 Delete 两个按钮。">
+          <a href="images/delete-confirm.png" target="_blank" rel="noopener" aria-label="Enlarge the confirmation dialog in a new tab" data-zh-aria="查看确认删除大图（新标签页）">
+            <img src="images/delete-confirm.png" width="1000" height="316" alt="The dialog names lecture-25-v93ff793b0ec0.ipynb and offers Cancel and Delete." data-zh-alt="确认窗口显示要永久删除的文件 lecture-25-v93ff793b0ec0.ipynb，右下角有 Cancel 和 Delete 两个按钮。">
           </a>
         </li>
         <li>
           <div>
-            <strong>检查保留版本</strong>
-            <p>确认目标副本已从列表中移除，当前版本仍可访问。此操作不影响课程发布版、其他用户的副本或已下载的文件。</p>
+            <strong>{{ t('Check the remaining file', '检查保留版本') }}</strong>
+            <p>{{ t('Make sure the older copy is gone and the current version still opens. Deleting your copy does not affect the published notebook, other users’ files or downloaded backups.', '确认旧副本已从列表移除，当前版本仍可打开。此操作不影响课程发布版、其他用户的副本或已下载的备份。') }}</p>
           </div>
-          <a href="images/after-delete.png" target="_blank" rel="noopener" aria-label="查看删除后的文件列表大图（新标签页）">
-            <img src="images/after-delete.png" width="796" height="116" alt="删除后，筛选结果中只剩下新版 lecture-25-v7715ddc2ba67.ipynb。">
+          <a href="images/after-delete.png" target="_blank" rel="noopener" aria-label="Enlarge the remaining file list in a new tab" data-zh-aria="查看删除后的文件列表大图（新标签页）">
+            <img src="images/after-delete.png" width="796" height="116" alt="Only lecture-25-v7715ddc2ba67.ipynb remains in the filtered list." data-zh-alt="删除后，筛选结果中只剩新版 lecture-25-v7715ddc2ba67.ipynb。">
           </a>
         </li>
       </ol>
+      <p class="lite-guide-note"><a href="https://jupyterlite.readthedocs.io/en/stable/quickstart/using.html">{{ t('JupyterLite documentation on files and browser storage', 'JupyterLite 官方文件与浏览器存储说明（英文）') }}</a></p>
     </section>
-  </main>
-</body>
-</html>
+{% endblock %}

@@ -94,7 +94,6 @@ def main():
                             undefined=StrictUndefined, trim_blocks=True, lstrip_blocks=True)
     copytree(root / 'course-materials', site / 'course-materials', dirs_exist_ok=True)
     course = read_homepage((root / 'index.md').read_text(encoding='utf-8'), site)
-    # Only the homepage is bilingual. Guides still receive the original context.
     translations = yaml.safe_load((templates / 'translations.yml').read_text(encoding='utf-8'))
     rendering.filters['paragraph'] = paragraph
     html = rendering.get_template('index.html').render(course, copy=translations)
@@ -103,7 +102,7 @@ def main():
     for name in ('jupyterlite-guide', 'colab-guide', 'teacher-guide'):
         guide = site / name
         guide.mkdir(exist_ok=True)
-        guide_html = rendering.get_template(f'{name}.html').render(course)
+        guide_html = rendering.get_template(f'{name}.html').render(course, copy=translations)
         (guide / 'index.html').write_text(guide_html, encoding='utf-8')
     copytree(templates / 'guide-images', site / 'jupyterlite-guide' / 'images', dirs_exist_ok=True)
     copyfile(templates / 'course-home.css', site / 'course-home.css')

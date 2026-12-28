@@ -8,17 +8,14 @@
   <title data-zh="{{ title }} · {{ department }}">{{ copy.title }} · {{ copy.department }}</title>
   <link rel="icon" type="image/png" href="course-home-icon.png">
   <link rel="stylesheet" href="course-home.css?home=9">
-  <script src="language.js?v=1" defer></script>
+  <script src="language.js?v=2" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#modules" data-zh="跳到课程模块">Skip to course modules</a>
   <header class="hero">
     <div class="wrap hero-content">
       <div class="course-bar">
-        <div class="language" role="group" aria-label="Page language" data-zh-aria="页面语言">
-          <button type="button" lang="en" data-lang="en" aria-pressed="true">English</button>
-          <button type="button" lang="zh-CN" data-lang="zh" aria-pressed="false">中文</button>
-        </div>
+        {% include 'language-switch.html' %}
         <div class="course-meta">
           <div class="course-author" data-teacher-byline>
             <button class="author-name" type="button" aria-labelledby="teacher-name teacher-action" disabled>
@@ -72,8 +69,8 @@
           {% endif %}
           {% if module.number == 0 %}
           <div class="intro-guide" id="jupyterlite-guide">
-            <a class="intro-guide-button" href="jupyterlite-guide/" data-zh="JupyterLite 运行说明">JupyterLite guide</a>
-            <a class="intro-guide-button" href="colab-guide/" data-zh="Colab 运行说明">Colab guide</a>
+            <a class="intro-guide-button" data-language-link href="jupyterlite-guide/" data-zh="JupyterLite 运行说明">JupyterLite guide</a>
+            <a class="intro-guide-button" data-language-link href="colab-guide/" data-zh="Colab 运行说明">Colab guide</a>
             <template data-teacher-only>
               <a class="intro-guide-button" href="teacher-guide/"><span lang="en">Instructor guide</span><span lang="zh-CN">教师使用指南</span></a>
             </template>
