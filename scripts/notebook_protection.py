@@ -11,14 +11,15 @@ IMAGE_NAMES = {
     '4e363585-1e0a-4964-a443-fdf49c7b24e1.png': 'scikit-learn-api-workflow.png',
     'k-fold%20Cross%20Validation.png': 'k-fold-cross-validation.png',
 }
-COURSE_URL = 'https://qiuzhenpython.github.io/python4data-26fall'
+COURSE_URL = 'https://qiuzhencourse.github.io/python4data-26fall'
 IMAGE_URL = COURSE_URL + '/lite/files/assets/'
+IMAGE_PATTERN = r'https://qiuzhen(?:python|course)\.github\.io/python4data-26fall/lite/files/assets/'
 
 # A Colab round trip may leave attachment: links without their payloads.
 # A downloaded JupyterLite copy instead contains the published asset URLs.
 IMAGE_LINK = re.compile(
     r"""(?:!\[[^\n]*?\]\(\s*<?|<img\b[^>]*?\bsrc=["'])(?P<url>"""
-    r"""attachment:[^"'<>\n)]+|(?:""" + re.escape(IMAGE_URL) +
+    r"""attachment:[^"'<>\n)]+|(?:""" + IMAGE_PATTERN +
     r"""|(?:/[\w.-]+)*/lite/files/assets/)[\w.%-]+)"""
 )
 
