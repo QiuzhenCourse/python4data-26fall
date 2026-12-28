@@ -1,44 +1,52 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#142942">
-  <meta name="description" content="{{ introduction|striptags }}">
-  <title>{{ title }} · {{ department }}</title>
+  <meta name="description" content="{{ copy.introduction }}" data-zh-content="{{ introduction|striptags }}">
+  <title data-zh="{{ title }} · {{ department }}">{{ copy.title }} · {{ copy.department }}</title>
   <link rel="icon" type="image/png" href="course-home-icon.png">
-  <link rel="stylesheet" href="course-home.css?guide=8">
+  <link rel="stylesheet" href="course-home.css?home=9">
+  <script src="language.js?v=1" defer></script>
 </head>
 <body id="top">
-  <a class="skip-link" href="#modules">跳到课程模块</a>
+  <a class="skip-link" href="#modules" data-zh="跳到课程模块">Skip to course modules</a>
   <header class="hero">
     <div class="wrap hero-content">
-      <div class="course-meta">
-        <div class="course-author" data-teacher-byline>
-          <button class="author-name" type="button" aria-label="{{ teacher }}，教师登录" disabled>
-            <span lang="en">{{ teacher }}</span>
-          </button>
-          <div class="author-menu" id="teacher-account" role="group" aria-label="教师账号" hidden>
-            <div class="author-details">
-              <div>教师模式</div>
-              <div>GitHub · <strong data-teacher-user></strong></div>
-            </div>
-            <button type="button" class="author-logout">
-              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5m-1-8h12m-5-5 5 5-5 5"/></svg>
-              退出教师模式
-            </button>
-          </div>
+      <div class="course-bar">
+        <div class="language" role="group" aria-label="Page language" data-zh-aria="页面语言">
+          <button type="button" lang="en" data-lang="en" aria-pressed="true">English</button>
+          <button type="button" lang="zh-CN" data-lang="zh" aria-pressed="false">中文</button>
         </div>
-        <span>{{ department }}</span>
-        <span class="course-term">{{ semester }}</span>
+        <div class="course-meta">
+          <div class="course-author" data-teacher-byline>
+            <button class="author-name" type="button" aria-labelledby="teacher-name teacher-action" disabled>
+              <span id="teacher-name" data-zh="{{ copy.teacher_zh }}">{{ teacher }}</span>
+            </button>
+            <span id="teacher-action" hidden data-zh="教师账号">Instructor account</span>
+            <div class="author-menu" id="teacher-account" role="group" aria-label="Instructor account" data-zh-aria="教师账号" hidden>
+              <div class="author-details">
+                <div data-zh="教师模式">Instructor mode</div>
+                <div>GitHub · <strong data-teacher-user></strong></div>
+              </div>
+              <button type="button" class="author-logout">
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5m-1-8h12m-5-5 5 5-5 5"/></svg>
+                <span data-zh="退出教师模式">Sign out</span>
+              </button>
+            </div>
+          </div>
+          <span class="course-department" data-zh="{{ department }}">{{ copy.department }}</span>
+          <span class="course-term" data-zh="{{ semester }}">{{ copy.semester }}</span>
+        </div>
       </div>
-      <h1>{{ title }}</h1>
-      <p class="course-intro">{{ introduction }}</p>
-      <nav class="module-nav" aria-label="课程模块">
+      <h1 data-zh="{{ title }}">{{ copy.title }}</h1>
+      <p class="course-intro" data-zh="{{ introduction|striptags }}">{{ copy.introduction }}</p>
+      <nav class="module-nav" aria-label="Course modules" data-zh-aria="课程模块">
         {% for module in modules %}
         <a href="#{{ module.id }}">
-          <span lang="en">Module {{ module.number }}</span>
-          <span class="nav-label">{{ module.label }}</span>
+          <span class="nav-number" data-zh="模块 {{ module.number }}">Module {{ module.number }}</span>
+          <span class="nav-label" data-zh="{{ module.label }}">{{ copy.modules[module.id].label }}</span>
         </a>
         {% endfor %}
       </nav>
@@ -47,26 +55,27 @@
 
   <main class="wrap" id="modules">
     {% for module in modules %}
+    {% set unit = copy.modules[module.id] %}
     <section class="module" id="{{ module.id }}" aria-labelledby="{{ module.id }}-title">
-      <div class="module-index" lang="en">Module {{ module.number }}</div>
+      <div class="module-index" data-zh="模块 {{ module.number }}">Module {{ module.number }}</div>
       <div class="module-content">
-        <h2 id="{{ module.id }}-title" lang="en">{{ module.name }}</h2>
-        <p class="module-intro">{{ module.description }}</p>
+        <h2 id="{{ module.id }}-title" data-zh="{{ unit.title_zh }}">{{ module.name }}</h2>
+        <p class="module-intro" data-zh="{{ module.description|striptags }}">{{ unit.description }}</p>
         {% if module.resources or module.number == 0 %}
         <div class="intro-actions">
           {% if module.resources %}
-          <ul class="intro-links" aria-label="模块课件">
+          <ul class="intro-links" aria-label="Module slides" data-zh-aria="模块课件">
             {% for resource in module.resources %}
-            <li><a class="{{ 'intro-primary' if loop.first else 'intro-secondary' }}" href="{{ resource.href }}"{% if resource.href.endswith('.pptx') %} download{% endif %}>{{ resource.label }}</a></li>
+            <li><a class="{{ 'intro-primary' if loop.first else 'intro-secondary' }}" href="{{ resource.href }}" data-zh="{{ resource.label }}"{% if resource.href.endswith('.pptx') %} download{% endif %}>{{ 'View slides (PDF)' if resource.href.endswith('.pdf') else 'Download PPTX' }}</a></li>
             {% endfor %}
           </ul>
           {% endif %}
           {% if module.number == 0 %}
           <div class="intro-guide" id="jupyterlite-guide">
-            <a class="intro-guide-button" href="jupyterlite-guide/">JupyterLite 运行说明</a>
-            <a class="intro-guide-button" href="colab-guide/">Colab 运行说明</a>
+            <a class="intro-guide-button" href="jupyterlite-guide/" data-zh="JupyterLite 运行说明">JupyterLite guide</a>
+            <a class="intro-guide-button" href="colab-guide/" data-zh="Colab 运行说明">Colab guide</a>
             <template data-teacher-only>
-              <a class="intro-guide-button" href="teacher-guide/">教师使用指南</a>
+              <a class="intro-guide-button" href="teacher-guide/"><span lang="en">Instructor guide</span><span lang="zh-CN">教师使用指南</span></a>
             </template>
           </div>
           {% endif %}
@@ -75,26 +84,31 @@
         {% if module.lectures %}
         <ul class="lecture-list">
           {% for lecture in module.lectures %}
+          {% set entry = copy.lectures[lecture.reading.slug] %}
+          {% set preview = lecture.reading.href.endswith('.pdf') %}
           <li class="lecture-row" data-lecture="{{ lecture.reading.slug }}">
             <div class="lecture-info">
               <h3>
-                <a href="{{ lecture.reading.href }}" aria-label="{{ '预览' if lecture.reading.href.endswith('.pdf') else '阅读' }} Lecture {{ lecture.number }} · {{ lecture.name }}">
-                  <span class="lecture-number" lang="en">Lecture {{ lecture.number }}</span>
-                  <span lang="en">{{ lecture.name }}</span>
+                <a href="{{ lecture.reading.href }}" aria-label="{{ 'Preview' if preview else 'Read' }} Lecture {{ lecture.number }} · {{ lecture.name }}"
+                   data-zh-aria="{{ '预览' if preview else '阅读' }}第 {{ lecture.number }} 讲 · {{ entry.title_zh }}">
+                  <span class="lecture-number" data-zh="第 {{ lecture.number }} 讲">Lecture {{ lecture.number }}</span>
+                  <span data-zh="{{ entry.title_zh }}">{{ lecture.name }}</span>
                 </a>
               </h3>
-              <p>{{ lecture.description }}</p>
+              <p><span lang="en">{{ entry.description|paragraph }}</span><span lang="zh-CN">{{ lecture.description }}</span></p>
             </div>
-            <ul class="lecture-actions" aria-label="Lecture {{ lecture.number }} 的学习入口">
+            <ul class="lecture-actions" aria-label="Lecture {{ lecture.number }} resources" data-zh-aria="第 {{ lecture.number }} 讲的学习入口">
               {% for action in lecture.actions %}
               {% if action.href.endswith('.pdf') %}
-                {% set action_text = '在线预览' %}
+                {% set action_text, action_zh = 'View PDF', '在线预览' %}
               {% elif action.href.endswith('.pptx') %}
-                {% set action_text = 'PPTX 下载' %}
+                {% set action_text, action_zh = 'Download PPTX', 'PPTX 下载' %}
               {% else %}
-                {% set action_text = 'Colab' if 'Colab' in action.label else 'SlideShow' if '放映' in action.label else 'JupyterLite' %}
+                {% set action_text = 'Colab' if 'Colab' in action.label else 'Slideshow' if '放映' in action.label else 'JupyterLite' %}
+                {% set action_zh = '幻灯片放映' if action_text == 'Slideshow' else action_text %}
               {% endif %}
-              <li><a href="{{ action.href }}" aria-label="Lecture {{ lecture.number }} · {{ action_text if action_text in ('JupyterLite', 'SlideShow') else action.label }}"{% if action.href.endswith('.pptx') %} download{% endif %}>{{ action_text }}</a></li>
+              <li><a href="{{ action.href }}" data-zh="{{ action_zh }}" aria-label="Lecture {{ lecture.number }} · {{ action_text }}"
+                     data-zh-aria="第 {{ lecture.number }} 讲 · {{ action.label }}"{% if action.href.endswith('.pptx') %} download{% endif %}>{{ action_text }}</a></li>
               {% endfor %}
             </ul>
           </li>
@@ -108,8 +122,8 @@
 
   <footer class="site-footer">
     <div class="wrap footer-content">
-      <span>{{ title }}　·　{{ semester }}{% if not semester.endswith('学期') %}学期{% endif %}</span>
-      <a href="#top">返回顶部 ↑</a>
+      <span data-zh="{{ title }}　·　{{ semester }}{% if not semester.endswith('学期') %}学期{% endif %}">{{ copy.title }} · {{ copy.semester }}</span>
+      <a href="#top" data-zh="返回顶部 ↑">Back to top ↑</a>
     </div>
   </footer>
 </body>

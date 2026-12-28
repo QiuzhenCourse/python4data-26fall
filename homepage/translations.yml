@@ -1,0 +1,127 @@
+# index.md.in supplies the Chinese descriptions, English headings and all resource links.
+title: Python Programming for Data and Computation
+department: Qiuzhen College, Tsinghua University
+semester: Fall 2026
+teacher_zh: 谢海华
+introduction: Learn Python by solving problems in mathematics and data analysis. Lecture notes, interactive notebooks and case studies take you from your first lines of code to scientific computing, machine learning and deep learning.
+
+modules:
+  module-0:
+    label: Overview
+    title_zh: 课程导读
+    description: Lecture 0 covers the course goals, schedule, grading and learning resources.
+  module-1:
+    label: Foundations
+    title_zh: Python 编程基础
+    description: Start with variables, conditions and loops. Practice organizing code as you explore data structures, modules, file handling, exceptions and object-oriented programming.
+  module-2:
+    label: Advanced Python
+    title_zh: Python 进阶编程
+    description: Work with iterators, generators, decorators and context managers. Use functional programming tools, regular expressions and the standard library to solve everyday programming problems.
+  module-3:
+    label: Scientific Computing
+    title_zh: Python 科学计算
+    description: Turn mathematical models into working programs. Use NumPy, SciPy and SymPy for numerical and symbolic computation, then plot the results with Matplotlib.
+  module-4:
+    label: Data Science
+    title_zh: Python 数据科学
+    description: Organize and explore data with pandas, then use scikit-learn for classification, regression, clustering and model evaluation.
+  module-5:
+    label: Deep Learning
+    title_zh: Python 深度学习
+    description: Train and evaluate models for classification and regression with TensorFlow, PyTorch, Keras and JAX. Classify images with convolutional networks and text with bag-of-words models and bidirectional LSTMs.
+
+lectures:
+  lecture-01:
+    title_zh: Python 简介与开发环境
+    description: Explore what Python can do, review the course structure, install Anaconda and set up Jupyter Notebook, VS Code and PyCharm.
+  lecture-02:
+    title_zh: Python 入门
+    description: Run your first Python programs, work with variables and basic data types, handle input and output, and learn to read error messages.
+  lecture-03:
+    title_zh: 控制结构与逻辑
+    description: Use Boolean logic to make decisions in your programs and practice common ways to iterate with loops.
+  lecture-04:
+    title_zh: 数据结构
+    description: Work with lists, tuples, sets and dictionaries. Build stacks and queues and use list comprehensions to transform data.
+  lecture-06:
+    title_zh: 模块与包
+    description: Create and import modules, see how `__name__` works, organize modules into packages and use relative imports.
+  lecture-07:
+    title_zh: 文件操作
+    description: Read and write text and binary files, handle character encodings and work with file paths using `os.path`.
+  lecture-08:
+    title_zh: 异常处理
+    description: Handle errors with `try`, `except`, `else` and `finally`. Learn when to raise an exception and how to define your own.
+  lecture-09:
+    title_zh: 编写简洁易读的代码
+    description: Apply PEP 8 naming and formatting conventions, spot common readability problems and refactor a grading program.
+  lecture-10:
+    title_zh: 面向对象编程
+    description: Explore classes, objects, encapsulation, inheritance and polymorphism. Define special methods that let your objects work with `len()` and `+`.
+  lecture-11:
+    title_zh: 迭代器、生成器、装饰器与上下文管理器
+    description: Process data one item at a time, generate values on demand, extend functions with decorators and use context managers to release resources such as open files.
+  lecture-12:
+    title_zh: 函数式编程模块
+    description: Explore functional programming in Python and use `itertools`, `functools` and `operator` for iteration, caching and sorting.
+  lecture-13:
+    title_zh: Python 标准库选讲（一）
+    description: Use the standard library to match patterns with regular expressions, work with common data structures and coordinate threads with task queues.
+  lecture-14:
+    title_zh: Python 标准库选讲（二）
+    description: Explore standard library tools for files, command-line arguments, dates and times, data compression, testing, templates and logging.
+  lecture-15:
+    title_zh: 数学计算标准库
+    description: Calculate with real and complex numbers, decimals and fractions. Generate pseudorandom numbers and compute descriptive statistics.
+  lecture-16:
+    title_zh: 使用 NumPy 进行数值计算
+    description: Index and slice NumPy arrays, apply broadcasting, perform matrix operations, solve linear systems and work with structured arrays.
+  lecture-17:
+    title_zh: 使用 SciPy 进行数值计算
+    description: Use SciPy for numerical integration, interpolation, optimization, root finding and solving ordinary differential equations. Plot the results with Matplotlib.
+  lecture-18:
+    title_zh: 使用 SymPy 进行符号计算
+    description: Explore symbolic algebra, equation solving, calculus and geometry. Use `lambdify()` to turn symbolic expressions into numerical functions.
+  lecture-19:
+    title_zh: NumPy 进阶
+    description: Measure performance, reduce memory use and implement layer normalization. Compare Python loops with vectorized NumPy operations using plots of measured run times.
+  lecture-20:
+    title_zh: 使用 Matplotlib 进行数学可视化
+    description: Plot functions, 3D surfaces, parametric curves and polar graphs. Add mathematical annotations, explore interactive plots and animate a traveling wave.
+  lecture-21:
+    title_zh: 案例研究：从数学问题到程序
+    description: Turn a damped spring and the SIR epidemic model into Python programs. Solve each model, check the results and visualize the solutions.
+  lecture-22:
+    title_zh: pandas 入门
+    description: Work with Series and DataFrame objects, read and write data, clean and combine tables, group observations and explore time series and hierarchical indexes.
+  lecture-23:
+    title_zh: 用 pandas 探索泰坦尼克号乘客数据
+    description: Explore historical Titanic data through visualization, feature engineering and logistic regression.
+  lecture-24-part-1:
+    title_zh: scikit-learn 常用功能与算法（上）
+    description: Use scikit-learn to load data, preprocess features, evaluate and select models, build pipelines and inspect fitted models.
+  lecture-24-part-2:
+    title_zh: scikit-learn 常用功能与算法（下）
+    description: Run examples of supervised and semi-supervised learning, clustering, dimensionality reduction, mixture models, anomaly detection and neural networks.
+  lecture-25:
+    title_zh: 使用 scikit-learn 分类：信用卡违约预测
+    description: Study class imbalance in the UCI credit card default dataset. Process features and use cross-validation to compare random forests, XGBoost and support vector classifiers.
+  lecture-26:
+    title_zh: 使用 scikit-learn 回归：房价预测
+    description: Engineer features from the Ames housing dataset, fit an XGBoost regression model, tune it with cross-validation and examine the residuals.
+  lecture-27:
+    title_zh: 使用 scikit-learn 聚类：客户分群
+    description: Segment customers in the Customer Personality dataset using K-means, hierarchical clustering, DBSCAN and Gaussian mixtures. Evaluate the resulting clusters.
+  lecture-28:
+    title_zh: 深度学习框架入门
+    description: Compare TensorFlow, PyTorch, Keras and JAX on the same binary classification dataset. Run the examples in Colab.
+  lecture-29:
+    title_zh: 使用 Keras 进行分类与回归
+    description: Run Keras examples in Colab using IMDb reviews for binary classification, Reuters news for multiclass classification and California housing data for regression.
+  lecture-30:
+    title_zh: 卷积神经网络与图像分类
+    description: Start with a convolutional network for MNIST, then train one to distinguish cats from dogs. Identify overfitting and improve performance with data augmentation, dropout and transfer learning.
+  lecture-31:
+    title_zh: 文本分类
+    description: Clean IMDb reviews and compare text classifiers using bags of words, bigrams, word embeddings and bidirectional LSTMs. Analyze prediction errors.
