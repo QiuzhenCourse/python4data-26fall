@@ -14,15 +14,15 @@ from threading import Lock
 from urllib.parse import parse_qs, urlsplit
 from urllib.request import Request, urlopen
 
-ORG = "QiuzhenPython"
-SITE = "https://qiuzhenpython.github.io/python4data-26fall/"
+ORG = "QiuzhenCourse"
+SITE = "https://qiuzhencourse.github.io/python4data-26fall/"
 SERVICE = sys.argv[1].rstrip("/")
 if not re.fullmatch(r"https://python4data-teacher\.[a-z0-9-]+\.workers\.dev", SERVICE):
     raise SystemExit("Expected a python4data-teacher workers.dev URL.")
 # Use the authenticated control plane to avoid overwriting an existing binding.
 bindings = subprocess.check_output([os.environ.get("WRANGLER_BIN", "wrangler"), "secret",
     "list", "--name", "python4data-teacher", "--format", "json"], cwd=Path(__file__).parent)
-if json.loads(bindings):
+if any(v["name"].startswith("COURSE_CLIENT_") for v in json.loads(bindings)):
     raise SystemExit("Already configured. Refusing to replace secrets.")
 state = secrets.token_urlsafe(32)
 done = False
@@ -37,8 +37,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def show(self, title, body):
         data = ('<!doctype html><html lang="zh"><meta charset="utf-8"><title>课程授权</title>'
-                '<style>body{max-width:38em;margin:8vh auto;padding:1em;font:17px/1.7 system-ui;color:#142942}'
-                'button,a{background:#142942;color:#fff;padding:10px 18px;border:0;border-radius:7px;'
+                '<style>body{max-width:38em;margin:8vh auto;padding:1em;font:17px/1.7 system-ui;color:#103c35}'
+                'button,a{background:#103c35;color:#fff;padding:10px 18px;border:0;border-radius:7px;'
                 'font:inherit;cursor:pointer;text-decoration:none}</style><h2>' + title + '</h2>' + body).encode()
         self.send_response(200)
         self.send_header("Content-Type", "text/html; charset=utf-8")
@@ -57,7 +57,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_error(403)
         if where.path == "/register":
             manifest = {
-                "name": "Python4Data Teacher",
+                "name": "QiuzhenCourse Data Teacher",
                 "url": SITE,
                 "public": False,
                 "hook_attributes": {"active": False, "url": SERVICE + "/disabled"},
@@ -85,16 +85,17 @@ class Handler(BaseHTTPRequestHandler):
                       method="POST", headers={"Accept": "application/vnd.github+json",
                                               "User-Agent": "Python4Data-Teacher-setup"})
         try:
-            with urlopen(req, timeout=30) as response:
-                info = json.load(response)
+            info = json.loads(subprocess.check_output(
+                ["curl", "-q", "--fail", "--silent", "--max-time", "50", "--config", "-"],
+                input=('url = "' + req.full_url + '"\nrequest = "POST"\nheader = "Accept: application/vnd.github+json"\n').encode()))
             check = info["permissions"]
             if (info["owner"]["login"].lower() != ORG.lower() or info.get("public") is True or
                     check.get("contents") != "write" or set(check) - {"metadata", "contents"} or
                     not re.fullmatch(r"[a-z0-9-]+", info["slug"])):
                 raise ValueError("Unexpected app registration.")
             # Only the OAuth client is needed, not the installation key or webhook secret.
-            values = {"CLIENT_ID": info["client_id"], "CLIENT_SECRET": info["client_secret"],
-                      "SESSION_KEY": base64.b64encode(secrets.token_bytes(32)).decode()}
+            values = {"COURSE_CLIENT_ID": info["client_id"], "COURSE_CLIENT_SECRET": info["client_secret"],
+                      **({} if any(v["name"]=="SESSION_KEY" for v in json.loads(bindings)) else {"SESSION_KEY": base64.b64encode(secrets.token_bytes(32)).decode()})}
             subprocess.run([os.environ.get("WRANGLER_BIN", "wrangler"), "secret", "bulk",
                             "--name", "python4data-teacher"], input=json.dumps(values), text=True,
                            cwd=Path(__file__).parent, check=True, stdout=subprocess.DEVNULL,

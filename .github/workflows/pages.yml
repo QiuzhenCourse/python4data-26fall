@@ -4,13 +4,6 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-    inputs:
-      rebuild:
-        description: Rebuild Pages even if there are no new publications
-        type: boolean
-        default: true
-  schedule:
-    - cron: '8,23,38,53 * * * *'
 
 permissions:
   contents: read
@@ -22,42 +15,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  sync:
-    if: github.event_name != 'push' && github.ref == 'refs/heads/main' && github.repository == 'QiuzhenCourse/python4data-26fall'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      contents: write
-    outputs:
-      changed: ${{ steps.publications.outputs.changed }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-          persist-credentials: false
-      - name: Compare authorized teaching files and stage safe updates
-        id: publications
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/sync_publications.py
-      - name: Record publication revisions on this repository only
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          if git diff --cached --quiet; then exit 0; fi
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git diff --cached --stat
-          git commit -m 'Synchronize teacher publication revisions'
-          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:main
-
   build:
-    needs: sync
-    if: >-
-      always() && !cancelled() && github.ref == 'refs/heads/main' &&
-      (github.event_name == 'push' || (needs.sync.result == 'success' &&
-      (needs.sync.outputs.changed == 'true' || (github.event_name == 'workflow_dispatch' && inputs.rebuild))))
+    if: github.ref == 'refs/heads/main' && github.repository == 'QiuzhenCourse/python4data-26fall'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -90,28 +49,10 @@ jobs:
           BASE_URL: ${{ steps.pages.outputs.base_path }}
           PUBLIC_SITE_URL: ${{ steps.pages.outputs.base_url }}
         run: bash build.sh
-      - name: Keep teacher publishing on its original origin
-        shell: python
+      - name: Verify direct publishing on the course site
         run: |
-          from pathlib import Path
-          import os
-
-          site = Path('_build/html')
-          repo = os.environ['GITHUB_REPOSITORY'].split('/')[1]
-          assert repo in ('middle101-26fall', 'python4data-26fall')
-          # The teacher app checks both the repository ID and the opener origin.
-          # Keep it on the original site, without transferring credentials or notebooks.
-          ui = site / 'lite/teacher-ui.js'
-          js = ui.read_text()
-          assert js.count('function login() {') == 1
-          ui.write_text(js.replace('function login() {', '''function login() {
-            if (location.hostname === 'qiuzhencourse.github.io') {
-              const url = new URL(location.href);
-              url.hostname = 'qiuzhenpython.github.io';
-              url.searchParams.set('original', 'teacher');
-              window.open(url.href, '_blank', 'noopener');
-              return;
-            }''', 1))
+          grep -Fq 'https://python4data-teacher.qiuzhencourse.workers.dev' _build/html/lite/teacher-ui.js
+          if grep -Eq 'qiuzhenpython\.(github\.io|workers\.dev)' _build/html/lite/teacher-ui.js; then exit 1; fi
       - name: Verify teacher drafts and recovered attachments
         run: node tests/course-roundtrip.mjs
       - uses: actions/upload-pages-artifact@v4

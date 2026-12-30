@@ -1,8 +1,8 @@
 import panel from './panel.html';
 import client from './panel.js.txt';
 
-const COURSE = 'https://qiuzhenpython.github.io/python4data-26fall/';
-const REPO = 'QiuzhenPython/python4data-26fall';
+const COURSE = 'https://qiuzhencourse.github.io/python4data-26fall/';
+const REPO = 'QiuzhenCourse/python4data-26fall';
 const API = 'https://api.github.com';
 const LIFE = 8 * 60 * 60;
 const MAX = 10 * 1024 * 1024;
@@ -85,12 +85,12 @@ async function git(token,path,body) {
 }
 async function identity(token) {
   const [user,apps]=await Promise.all([git(token,'/user'),git(token,'/user/installations')]);
-  const installation=apps.installations.find(i=>i.account.login==='QiuzhenPython' &&
+  const installation=apps.installations.find(i=>i.account.login==='QiuzhenCourse' &&
     i.permissions.contents==='write' && i.permissions.metadata==='read' &&
     Object.keys(i.permissions).every(key=>['metadata','contents'].includes(key)) && i.repository_selection==='selected' && !i.suspended_at);
   requireThat(installation,403,'此账号未获得课程应用的写入授权，请继续使用学生模式。');
   const access=await git(token,'/user/installations/'+installation.id+'/repositories');
-  const repo=access.repositories.find(r=>r.id===1492695882 && r.full_name===REPO);
+  const repo=access.repositories.find(r=>r.id===1513775360 && r.full_name===REPO);
   requireThat(access.total_count===1 && repo && !repo.archived && repo.permissions?.push===true,
     403,'请确认应用仅安装于本课程，且此账号拥有写入权限。学生可直接使用本地保存。');
   return {id:user.id,login:user.login};
@@ -131,7 +131,7 @@ function validateBody(path,text) {
 
 async function handle(req,env) {
   const {origin,pathname:path,searchParams:query}=new URL(req.url);
-  const ready=Boolean(env.SESSION_KEY && env.CLIENT_ID && env.CLIENT_SECRET);
+  const ready=Boolean(env.SESSION_KEY && env.COURSE_CLIENT_ID && env.COURSE_CLIENT_SECRET);
   if(req.method==='GET' && path==='/health')return json({ready});
   if(req.method==='GET' && path==='/panel.js')return reply(client,'application/javascript');
   if(req.method==='GET' && ['/publish','/logout'].includes(path))return reply(panel,'text/html');
@@ -142,7 +142,7 @@ async function handle(req,env) {
     requireThat(/^[0-9a-f-]{36}$/.test(nonce||''),400,'请从课程网站点击教师登录。');
     const state=random(), verifier=random();
     const auth=new URL('https://github.com/login/oauth/authorize');
-    auth.search=new URLSearchParams({client_id:env.CLIENT_ID,redirect_uri:origin+'/callback',state,
+    auth.search=new URLSearchParams({client_id:env.COURSE_CLIENT_ID,redirect_uri:origin+'/callback',state,
       code_challenge:url64(new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(verifier)))),
       code_challenge_method:'S256'});
     return redirect(auth.href,cookie('p4d-login',await seal(key,'p4d-login',{state,verifier,nonce,exp:now()+600}),600));
@@ -152,7 +152,7 @@ async function handle(req,env) {
     requireThat(login.state===query.get('state') && query.get('code'),400,'登录取消或验证已过期，请从课程页重新登录。');
     const result=await githubRequest('https://github.com/login/oauth/access_token',{
       method:'POST',headers:{Accept:'application/json','Content-Type':'application/json','User-Agent':'Python4Data-Teacher'},
-      body:JSON.stringify({client_id:env.CLIENT_ID,client_secret:env.CLIENT_SECRET,code:query.get('code'),
+      body:JSON.stringify({client_id:env.COURSE_CLIENT_ID,client_secret:env.COURSE_CLIENT_SECRET,code:query.get('code'),
         redirect_uri:origin+'/callback',code_verifier:login.verifier})
     },'验证教师登录');
     const grant=await result.json().catch(()=>null);

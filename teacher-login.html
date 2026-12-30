@@ -28,7 +28,7 @@
           !(exp*1000 > now && exp*1000 < now + 9*3600000)) throw new Error();
       localStorage.removeItem(prefix + 'request/' + nonce);
       // UI status only. The Worker has the host-only cookie and rechecks GitHub.
-      localStorage.setItem(prefix + 'teacher', JSON.stringify({login,exp}));
+      localStorage.setItem(prefix + 'teacher-course', JSON.stringify({login,exp}));
       result.textContent = login + ' 已完成授权。可以关闭此窗口，回到原讲义。';
       window.close();
     } catch {
